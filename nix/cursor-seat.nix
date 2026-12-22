@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage {
   cargoLock = {
     lockFile = ../Cargo.lock;
     outputHashes = {
-      "toolgate-0.1.0" = "sha256-I9v/kCH/e49lKay6MjPfLtY5nwj2yCPiRiwBDn6DtNY=";
+      "toolgate-0.1.0" = "sha256-xigFk/06T1w6lxkTlaYUd/rr+pnIFTTeXyDKLWQ1GmE=";
     };
   };
 
