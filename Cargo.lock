@@ -1615,12 +1615,14 @@ checksum = "5d99f8c9a7727884afe522e9bd5edbfc91a3312b36a77b5fb8926e4c31a41801"
 [[package]]
 name = "toolgate"
 version = "0.1.0"
-source = "git+https://github.com/amitsheokand/toolgate?rev=79b0e8c17abab48bf8d7f54afdbabda72993b9d4#79b0e8c17abab48bf8d7f54afdbabda72993b9d4"
+source = "git+https://github.com/amitsheokand/toolgate?rev=70000f6dd8fee937be5084bea62d79326e7f960d#70000f6dd8fee937be5084bea62d79326e7f960d"
 dependencies = [
  "libc",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror 2.0.21",
+ "toml",
 ]
 
 [[package]]
