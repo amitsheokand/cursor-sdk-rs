@@ -1601,6 +1601,7 @@ async fn attach_protected_baseline_only_reports_post_attach_changes() {
     let mut result = None;
     let mut run_started = false;
     let mut post_written = false;
+    let mut write_at = tokio::time::Instant::now();
     loop {
         tokio::select! {
             outcome = &mut run_fut, if result.is_none() => {
@@ -1610,6 +1611,7 @@ async fn attach_protected_baseline_only_reports_post_attach_changes() {
                 Some(event) => {
                     if matches!(&event.kind, SeatEventKind::RunStarted { .. }) {
                         run_started = true;
+                        write_at = tokio::time::Instant::now() + Duration::from_millis(1500);
                     }
                     events.push(event.clone());
                     if let SeatEventKind::Result(r) = event.kind {
@@ -1618,7 +1620,7 @@ async fn attach_protected_baseline_only_reports_post_attach_changes() {
                 }
                 None => break,
             },
-            _ = tokio::time::sleep(Duration::from_millis(1500)), if run_started && !post_written => {
+            _ = tokio::time::sleep_until(write_at), if run_started && !post_written => {
                 assert_eq!(fence_kind_count(&events, "external"), 0);
                 fs::write(&tracked_mut, b"post-attach").unwrap();
                 post_written = true;
